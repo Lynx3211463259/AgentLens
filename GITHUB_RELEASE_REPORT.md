@@ -1,0 +1,58 @@
+# GitHub Release Report
+
+Generated: 2026-12-03
+
+## A. Repository
+
+- Repository: `Lynx3211463259/AgentLens`
+- URL: https://github.com/Lynx3211463259/AgentLens
+- Owner: `Lynx3211463259`
+- Visibility: Public
+- Default branch: `main`
+- Topics: agentlens, ai-agent, llm, llm-api, api-inspector, api-debugger, api-proxy, llm-observability, ai-development, developer-tools, cpp, cplusplus, react, typescript, api-testing, request-replay, ai-debugging
+
+## B. Configuration status
+
+Configured:
+
+- Public repository with description.
+- Issues, Projects, Discussions enabled; Wiki disabled.
+- Squash merge and rebase merge allowed; merge commits disabled.
+- Automatic deletion of merged branches enabled.
+- Topics configured.
+- CI and Release workflows added in `.github/workflows`.
+- Issue templates, PR template, Dependabot configuration added.
+- Social preview image generated at `assets/social-preview/social-preview.png` (1280x640) and committed to the repository.
+
+Not completed:
+
+- GitHub social preview upload endpoint returned 404; the asset is available in the repository but not yet applied in Settings.
+- GitHub REST API does not expose branch protection or Discussions category creation; these must be finished in the web UI if required.
+- No CODEOWNERS file: maintainer identity was not independently confirmed beyond the repository owner.
+- Secret scanning, push protection and CodeQL depend on the account plan and repository visibility.
+- No license granted: see `LICENSE_STATUS.md`.
+
+## C. Important project files
+
+- `README.md`: product overview, quick start, status and documentation links.
+- `DEVELOPMENT_STATUS.md`: truthful implementation and verification status.
+- `CHANGELOG.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE_STATUS.md`.
+- `docs/`: architecture, build, installation, configuration, API, database, security, testing, troubleshooting and roadmap.
+- `.github/`: CI, Release, Dependabot and contribution templates.
+- `.gitignore`, `.gitattributes`, `.env.example`.
+- `assets/social-preview/social-preview.png`, `assets/icon/agentlens.png`.
+
+## D. Build and tests
+
+- Backend: MinGW-w64 GCC 13.2.0, CMake 4.4.4, C++17.
+- Frontend: Node.js v26.13.0, npm 12.2.1, React 18 / TypeScript / Vite 5.
+- Frontend typecheck and build: passed.
+- CMake configure and build: passed.
+- CTest: unit and integration tests passed.
+- Unit results: 80 test cases, 484 assertions.
+- Integration results: 6 test cases, 56 assertions.
+- E2E: 9 tests passed, 0 failed.
+
+## E. Release
+
+Pending final publish.

@@ -1,0 +1,54 @@
+# AgentLens source tree
+
+.env
+.env.*
+!.env.example
+
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+logs/
+*.log
+
+build/
+cmake-build-*/
+out/
+dist/
+node_modules/
+
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+*.pdb
+*.ilk
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.exe
+
+.DS_Store
+Thumbs.db
+
+# Generated release artifacts and staged packages
+release/AgentLens-portable/
+release/AgentLens-portable.zip
+release/installer/
+release/web/
+release/*.exe
+release/*.zip
+release/SHA256SUMS.txt
+
+# Independent unrelated project and local assistant state
+cc-haha/
+.claude/
+
+# Vendored external NSIS toolchain; download or restore separately for packaging
+tools/nsis/

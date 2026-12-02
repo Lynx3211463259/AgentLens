@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Frontend build
+        run: |
+          cd frontend
+          npm ci
+          npm run build
+      - name: Backend build
+        run: |
+          cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON
+          cmake --build build --config Release
+          ctest --test-dir build -C Release --output-on-failure
+      - name: E2E
+        run: node --test tests/e2e
+      - name: Package
+        shell: bash
+        run: bash scripts/package.sh
+      - name: Checksums
+        shell: bash
+        run: |
+          cd release
+          sha256sum AgentLens-portable.zip AgentLens-Setup-1.0.0.exe > SHA256SUMS.txt
+      - name: Upload release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/AgentLens-portable.zip
+            release/installer/AgentLens-Setup-1.0.0.exe
+            release/SHA256SUMS.txt
+          body_path: RELEASE_NOTES.md
+          prerelease: false
