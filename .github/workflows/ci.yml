@@ -32,6 +32,13 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
       - uses: ilammy/msvc-dev-cmd@v1
       - name: Configure
         run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON
@@ -46,6 +53,13 @@ jobs:
     needs: backend
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
       - uses: ilammy/msvc-dev-cmd@v1
       - run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON
       - run: cmake --build build --config Release
@@ -60,6 +74,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
       - uses: ilammy/msvc-dev-cmd@v1
       - run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON
       - run: cmake --build build --config Release
