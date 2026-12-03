@@ -31,8 +31,9 @@ jobs:
         shell: powershell
         run: choco install nsis -y --no-progress
       - name: Frontend build
+        shell: pwsh
+        working-directory: frontend
         run: |
-          cd frontend
           npm ci
           npm run typecheck
           npm run build
@@ -44,6 +45,7 @@ jobs:
           ./release/agentlens_tests.exe
           ./release/agentlens_integration_tests.exe
       - name: E2E
+        shell: pwsh
         run: node --test tests/e2e
       - name: Package
         run: bash scripts/package.sh
