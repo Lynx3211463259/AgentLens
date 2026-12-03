@@ -10,7 +10,7 @@
 
 ## 2. 单元测试覆盖
 
-`CMakeLists.txt` 的 `agentlens_tests` 目标列出 22 个 Catch2 单元测试源文件：
+`CMakeLists.txt` 的 `agentlens_tests` 目标列出 23 个 Catch2 单元测试源文件：
 
 ```text
 test_main.cpp          test_json.cpp           test_parser.cpp
@@ -20,10 +20,10 @@ test_migrations.cpp    test_eventbus.cpp       test_notification_audit.cpp
 test_config.cpp        test_diff.cpp           test_export.cpp
 test_budget.cpp        test_health.cpp         test_schedule.cpp
 test_otlp.cpp          test_masking.cpp        test_sessions.cpp
-test_mcp.cpp
+test_mcp.cpp           test_compression.cpp
 ```
 
-覆盖模块包括 String/Json 工具、请求/响应解析（OpenAI/Anthropic/Gemini）、MCP 捕获、数据库与迁移、规则、Token/Cost 分析、Mock、DPAPI 密钥、状态机、EventBus 与通知/审计、配置、diff、导出、预算、健康监控、调度、OTLP、可配置脱敏、会话分组。
+覆盖模块包括 String/Json 工具、请求/响应解析（OpenAI/Anthropic/Gemini）、MCP 捕获、数据库与迁移、规则、Token/Cost 分析、上下文压缩、Mock、DPAPI 密钥、状态机、EventBus 与通知/审计、配置、diff、导出、预算、健康监控、调度、OTLP、可配置脱敏、会话分组。
 
 运行（绝对路径按本项目 Windows 挂载点书写）：
 ```bash
@@ -31,7 +31,7 @@ cd /d/cc-haha/AgentLens
 ./release/agentlens_tests.exe
 # 过滤示例： ./release/agentlens_tests.exe "[rules]"
 ```
-当前实测结果：`All tests passed (458 assertions in 75 test cases)`。
+当前实测结果：`All tests passed (484 assertions in 80 test cases)`。
 
 ## 3. 集成测试
 

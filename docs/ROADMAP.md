@@ -2,7 +2,6 @@
 
 ## Next
 
-- Include the context compression module in the CMake build and release tests.
 - Add optional management API authentication by default for non-loopback configurations.
 - Expand CI with dependency review and static analysis.
 

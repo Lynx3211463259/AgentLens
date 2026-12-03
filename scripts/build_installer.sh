@@ -3,12 +3,20 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-NSIS="$ROOT/tools/nsis/nsis-3.11/Bin/makensis.exe"
+LOCAL_NSIS="$ROOT/tools/nsis/nsis-3.11/Bin/makensis.exe"
 SCRIPT="$ROOT/scripts/installer/agentlens.nsi"
 INSTALLER_DIR="$ROOT/release/installer"
 
-if [ ! -f "$NSIS" ]; then
-  echo "ERROR: NSIS not found at $NSIS" >&2
+if [ -f "$LOCAL_NSIS" ]; then
+  NSIS="$LOCAL_NSIS"
+elif command -v makensis >/dev/null 2>&1; then
+  NSIS="$(command -v makensis)"
+elif [ -f "/c/Program Files (x86)/NSIS/makensis.exe" ]; then
+  NSIS="/c/Program Files (x86)/NSIS/makensis.exe"
+elif [ -f "/c/Program Files/NSIS/makensis.exe" ]; then
+  NSIS="/c/Program Files/NSIS/makensis.exe"
+else
+  echo "ERROR: NSIS makensis.exe was not found." >&2
   exit 1
 fi
 if [ ! -f "$SCRIPT" ]; then

@@ -2,12 +2,12 @@
 
 - 引擎：SQLite 3（WAL 模式，连接池默认 4）。
 - 数据库文件：`%APPDATA%\AgentLens\agentlens.db`（便携模式见 AppPaths）。
-- 迁移：`Migrations::run()` 在启动时按版本顺序逐步执行，`targetVersion = 11`；每步在独立事务中完成并写入 `PRAGMA user_version`。已发布的迁移步骤只追加、不修改。
+- 迁移：`Migrations::run()` 在启动时按版本顺序逐步执行，`targetVersion = 12`；每步在独立事务中完成并写入 `PRAGMA user_version`。已发布的迁移步骤只追加、不修改。
 - 时间戳：ISO-8601 UTC 字符串（`created_at` 等）。
 
-## 1. 迁移历史（v1–v11）
+## 1. 迁移历史（v1–v12）
 
-源码：`backend/src/storage/Migrations.cpp`（`kSchemaV1`…`kSchemaV11`、`kSteps`、`runTo()`）。
+源码：`backend/src/storage/Migrations.cpp`（`kSchemaV1`…`kSchemaV12`、`kSteps`、`runTo()`）。
 
 | 版本 | 关键变更 |
 |------|----------|
@@ -22,6 +22,7 @@
 | v9 | `otel_export_queue`（OTLP/HTTP JSON 导出队列：`event_json/status/attempts/next_attempt_at/last_error`）+ 就绪、请求索引 |
 | v10 | `masking_rules`（`kind/pattern/replacement/enabled/scope/priority`）+ 启用/优先级索引 |
 | v11 | `session_rules`（`kind/config_json/priority/enabled`）；requests 上 `session_id`、`agent_source`、`task_id` 的索引（`idx_requests_session/agent_source/task`，其中 session/task 索引在 v1 已存在，v11 以 `IF NOT EXISTS` 重复声明） |
+| v12 | 上下文压缩配置相关列：`models.settings_json`、`providers.network_mode`、`providers.settings_json`、`providers.image_key_enc`；由 `runTo()` 中的 `columnExists` 守卫执行 `ALTER TABLE`，用于模型级压缩参数、Provider 网络模式与图像 Key 配置 |
 
 ## 2. 主要实体关系
 

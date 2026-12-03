@@ -30,4 +30,4 @@ Windows 10/11 x64. No Node.js or Python runtime is required.
 
 - Management API authentication is disabled by default on loopback.
 - Masking rules are forward-only.
-- Context compression source exists but is not part of this release build.
+- Windows x64 only; other platforms have not received release-level validation.

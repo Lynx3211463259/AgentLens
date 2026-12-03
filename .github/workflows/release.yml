@@ -10,38 +10,57 @@ permissions:
 jobs:
   release:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
+            mingw-w64-x86_64-make
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Install NSIS
+        shell: powershell
+        run: choco install nsis -y --no-progress
       - name: Frontend build
         run: |
           cd frontend
           npm ci
+          npm run typecheck
           npm run build
-      - name: Backend build
+      - name: Backend build and tests
         run: |
-          cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON
-          cmake --build build --config Release
-          ctest --test-dir build -C Release --output-on-failure
+          cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j 4
+          ctest --test-dir build --output-on-failure
+          ./release/agentlens_tests.exe
+          ./release/agentlens_integration_tests.exe
       - name: E2E
         run: node --test tests/e2e
       - name: Package
-        shell: bash
         run: bash scripts/package.sh
+      - name: Normalise release asset names
+        run: |
+          cp release/AgentLens-portable.zip release/AgentLens-v1.0.0-windows-x64-portable.zip
+          cp release/installer/AgentLens-Setup-1.0.0.exe release/AgentLens-v1.0.0-windows-x64-setup.exe
       - name: Checksums
-        shell: bash
         run: |
           cd release
-          sha256sum AgentLens-portable.zip AgentLens-Setup-1.0.0.exe > SHA256SUMS.txt
+          sha256sum AgentLens-v1.0.0-windows-x64-portable.zip AgentLens-v1.0.0-windows-x64-setup.exe > SHA256SUMS.txt
       - name: Upload release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release/AgentLens-portable.zip
-            release/installer/AgentLens-Setup-1.0.0.exe
+            release/AgentLens-v1.0.0-windows-x64-portable.zip
+            release/AgentLens-v1.0.0-windows-x64-setup.exe
             release/SHA256SUMS.txt
           body_path: RELEASE_NOTES.md
           prerelease: false
