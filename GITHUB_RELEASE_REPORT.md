@@ -23,7 +23,7 @@ Configured:
 - CI and Release workflows added in `.github/workflows`.
 - Issue templates, PR template and Dependabot configuration added.
 - Branch protection on `main` with required contexts: `frontend build`, `backend build`, `backend tests`, `e2e`; strict status checks, no force push, no branch deletion, conversation resolution required.
-- Final CI run on `main` passed all 4 required checks: https://github.com/Lynx3211463259/AgentLens/actions/runs/47010505691
+- Final CI run on `main` passed all 4 required checks: https://github.com/Lynx3211463259/AgentLens/actions/runs/47013887082
 - Final Release workflow passed: https://github.com/Lynx3211463259/AgentLens/actions/runs/47012677008
 - Social preview image generated at `assets/social-preview/social-preview.png` (1280x640) and committed to the repository.
 
