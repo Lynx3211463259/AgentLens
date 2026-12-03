@@ -47,8 +47,10 @@ jobs:
         with:
           node-version: '20'
       - run: npm ci
+        shell: pwsh
         working-directory: frontend
       - run: npm run build
+        shell: pwsh
         working-directory: frontend
       - name: Configure
         run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
@@ -78,8 +80,10 @@ jobs:
         with:
           node-version: '20'
       - run: npm ci
+        shell: pwsh
         working-directory: frontend
       - run: npm run build
+        shell: pwsh
         working-directory: frontend
       - run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build -j 4
@@ -107,9 +111,12 @@ jobs:
         with:
           node-version: '20'
       - run: npm ci
+        shell: pwsh
         working-directory: frontend
       - run: npm run build
+        shell: pwsh
         working-directory: frontend
       - run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build -j 4
       - run: node --test tests/e2e
+        shell: pwsh
