@@ -30,8 +30,19 @@ jobs:
   backend:
     name: backend build
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -39,20 +50,30 @@ jobs:
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
-      - uses: ilammy/msvc-dev-cmd@v1
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON
+        run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
       - name: Build
-        run: cmake --build build --config Release
+        run: cmake --build build -j 4
       - name: Test
-        run: ctest --test-dir build -C Release --output-on-failure
+        run: ctest --test-dir build --output-on-failure
 
   backend-tests:
     name: backend tests
     runs-on: windows-latest
     needs: backend
+    defaults:
+      run:
+        shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -60,17 +81,28 @@ jobs:
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
-      - uses: ilammy/msvc-dev-cmd@v1
-      - run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON
-      - run: cmake --build build --config Release
-      - run: ctest --test-dir build -C Release --output-on-failure
+      - run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build -j 4
+      - run: ./release/agentlens_tests.exe
+      - run: ./release/agentlens_integration_tests.exe
 
   e2e:
     name: e2e
     runs-on: windows-latest
     needs: [frontend, backend]
+    defaults:
+      run:
+        shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -78,7 +110,6 @@ jobs:
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
-      - uses: ilammy/msvc-dev-cmd@v1
-      - run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON
-      - run: cmake --build build --config Release
+      - run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build -j 4
       - run: node --test tests/e2e

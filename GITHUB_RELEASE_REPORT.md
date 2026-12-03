@@ -11,7 +11,7 @@ Generated: 2026-12-03
 - Default branch: `main`
 - Topics: agentlens, ai-agent, llm, llm-api, api-inspector, api-debugger, api-proxy, llm-observability, ai-development, developer-tools, cpp, cplusplus, react, typescript, api-testing, request-replay, ai-debugging
 
-## B. Configuration status
+## B. Repository configuration
 
 Configured:
 
@@ -21,13 +21,14 @@ Configured:
 - Automatic deletion of merged branches enabled.
 - Topics configured.
 - CI and Release workflows added in `.github/workflows`.
-- Issue templates, PR template, Dependabot configuration added.
+- Issue templates, PR template and Dependabot configuration added.
+- Branch protection on `main` with required contexts: `frontend build`, `backend build`, `backend tests`, `e2e`; strict status checks, no force push, no branch deletion, conversation resolution required.
 - Social preview image generated at `assets/social-preview/social-preview.png` (1280x640) and committed to the repository.
 
-Not completed:
+Not completed / externally constrained:
 
-- GitHub social preview upload endpoint returned 404; the asset is available in the repository but not yet applied in Settings.
-- GitHub REST API does not expose branch protection or Discussions category creation; these must be finished in the web UI if required.
+- GitHub social preview upload endpoint returned 404; the image exists in the repository but has not been verified as applied in Settings.
+- Discussions category creation is not exposed by the REST API; categories can be added in the web UI if needed.
 - No CODEOWNERS file: maintainer identity was not independently confirmed beyond the repository owner.
 - Secret scanning, push protection and CodeQL depend on the account plan and repository visibility.
 - No license granted: see `LICENSE_STATUS.md`.
@@ -42,7 +43,7 @@ Not completed:
 - `.gitignore`, `.gitattributes`, `.env.example`.
 - `assets/social-preview/social-preview.png`, `assets/icon/agentlens.png`.
 
-## D. Build and tests
+## D. Build and tests (local, final packaging run)
 
 - Backend: MinGW-w64 GCC 13.2.0, CMake 4.4.4, C++17.
 - Frontend: Node.js v26.13.0, npm 12.2.1, React 18 / TypeScript / Vite 5.
@@ -52,6 +53,7 @@ Not completed:
 - Unit results: 80 test cases, 484 assertions.
 - Integration results: 6 test cases, 56 assertions.
 - E2E: 9 tests passed, 0 failed.
+- Packaging: portable zip and NSIS installer generated successfully.
 
 ## E. Release
 
