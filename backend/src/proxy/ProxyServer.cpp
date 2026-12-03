@@ -197,8 +197,11 @@ bool ProxyServer::handleProxy(const httplib::Request& req, httplib::Response& re
             }
             if (r == -1) {
                 if (workerPtr->joinable()) workerPtr->join();
+                // sink.done() writes the terminating chunk; returning false here
+                // makes httplib treat the completed stream as Canceled and can
+                // reset the connection before the client reads the terminator.
                 sink.done();
-                return false;
+                return true;
             }
             // timeout: keep alive with an SSE comment
             static const char kKeep[] = ": keepalive\n\n";
