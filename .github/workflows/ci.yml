@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   frontend:
+    name: frontend build
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +28,7 @@ jobs:
         working-directory: frontend
 
   backend:
+    name: backend build
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +40,19 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
 
+  backend-tests:
+    name: backend tests
+    runs-on: windows-latest
+    needs: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - run: cmake -S . -B build -G Ninja -DAGENTLENS_BUILD_TESTS=ON
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+
   e2e:
+    name: e2e
     runs-on: windows-latest
     needs: [frontend, backend]
     steps:
