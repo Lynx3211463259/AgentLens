@@ -7,6 +7,9 @@ on:
 permissions:
   contents: write
 
+env:
+  APP_VERSION: '1.1.0'
+
 jobs:
   release:
     runs-on: windows-latest
@@ -51,18 +54,18 @@ jobs:
         run: bash scripts/package.sh
       - name: Normalise release asset names
         run: |
-          cp release/AgentLens-portable.zip release/AgentLens-v1.0.0-windows-x64-portable.zip
-          cp release/installer/AgentLens-Setup-1.0.0.exe release/AgentLens-v1.0.0-windows-x64-setup.exe
+          cp release/AgentLens-portable.zip "release/AgentLens-v${APP_VERSION}-windows-x64-portable.zip"
+          cp "release/installer/AgentLens-Setup-${APP_VERSION}.exe" "release/AgentLens-v${APP_VERSION}-windows-x64-setup.exe"
       - name: Checksums
         run: |
           cd release
-          sha256sum AgentLens-v1.0.0-windows-x64-portable.zip AgentLens-v1.0.0-windows-x64-setup.exe > SHA256SUMS.txt
+          sha256sum "AgentLens-v${APP_VERSION}-windows-x64-portable.zip" "AgentLens-v${APP_VERSION}-windows-x64-setup.exe" > SHA256SUMS.txt
       - name: Upload release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release/AgentLens-v1.0.0-windows-x64-portable.zip
-            release/AgentLens-v1.0.0-windows-x64-setup.exe
+            release/AgentLens-v${{ env.APP_VERSION }}-windows-x64-portable.zip
+            release/AgentLens-v${{ env.APP_VERSION }}-windows-x64-setup.exe
             release/SHA256SUMS.txt
           body_path: RELEASE_NOTES.md
           prerelease: false

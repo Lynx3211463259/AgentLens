@@ -255,7 +255,7 @@ bool ProxyServer::start(const std::string& host, int port, std::string& err) {
     });
 
     svr_->Get("/api/v1/health", [](const httplib::Request&, httplib::Response& res) {
-        api::jsonOk(res, Json{{"status", "ok"}, {"version", "1.0.0"},
+        api::jsonOk(res, Json{{"status", "ok"}, {"version", "1.1.0"},
                               {"port", ProxyServer::instance().port()},
                               {"configuredPort", ProxyServer::instance().configuredPort()},
                               {"portFallback", ProxyServer::instance().fallbackActive()}});

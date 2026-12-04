@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useId, useRef } from 'react';
 import { useLang } from './i18n';
 
 export function Badge({ kind, children }: { kind: string; children: ReactNode }) {
@@ -74,11 +74,11 @@ export function FlagBadges({ r }: { r: any }) {
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="empty">{children}</div>;
+  return <div className="empty"><span className="empty-symbol" aria-hidden="true">○</span><div>{children}</div></div>;
 }
 
 export function Spinner() {
-  return <span className="spin" />;
+  return <span className="spin" role="status" aria-label="Loading" />;
 }
 
 export function fmtTime(iso: string) {
@@ -127,10 +127,32 @@ export function Modal({
   actions?: ReactNode;
 }) {
   const { lang } = useLang();
+  const titleId = useId();
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    const modal = modalRef.current;
+    const first = modal?.querySelector<HTMLElement>('input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled])');
+    (first || modal)?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeRef.current();
+      if (event.key !== 'Tab' || !modal) return;
+      const controls = Array.from(modal.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]'));
+      if (!controls.length) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    addEventListener('keydown', onKey);
+    return () => { removeEventListener('keydown', onKey); previous?.focus(); };
+  }, []);
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <h2>{title}</h2>
+    <div className="modal-backdrop" onMouseDown={onClose}>
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} ref={modalRef} onMouseDown={(e) => e.stopPropagation()}>
+        <h2 id={titleId}>{title}</h2>
         {children}
         <div className="modal-actions">
           <button className="btn" onClick={onClose}>

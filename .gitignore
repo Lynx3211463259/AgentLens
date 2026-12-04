@@ -50,5 +50,8 @@ release/SHA256SUMS.txt
 cc-haha/
 .claude/
 
+# UI reference gallery used for design study, not part of the product build
+ui-moments/
+
 # Vendored external NSIS toolchain; download or restore separately for packaging
 tools/nsis/

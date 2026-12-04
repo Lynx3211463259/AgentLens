@@ -35,11 +35,11 @@ echo "== Building AgentLens EXE installer =="
 cd "$ROOT"
 "$NSIS" //NOCD "$SCRIPT"
 
-OUT="$ROOT/AgentLens-Setup-1.0.0.exe"
+OUT="$ROOT/AgentLens-Setup-1.1.0.exe"
 if [ ! -f "$OUT" ]; then
   echo "ERROR: installer was not produced at $OUT" >&2
   exit 1
 fi
 mkdir -p "$INSTALLER_DIR"
-mv -f "$OUT" "$INSTALLER_DIR/AgentLens-Setup-1.0.0.exe"
-echo "installer: $INSTALLER_DIR/AgentLens-Setup-1.0.0.exe"
+mv -f "$OUT" "$INSTALLER_DIR/AgentLens-Setup-1.1.0.exe"
+echo "installer: $INSTALLER_DIR/AgentLens-Setup-1.1.0.exe"

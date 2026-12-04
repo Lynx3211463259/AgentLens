@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.0
+
+### Changed
+
+- Rewrote the entire web UI shell and design system to a neutral, high-contrast workspace style: fixed sidebar, breadcrumb topbar, compact data tables, refined form controls, dialogs and toasts.
+- Added a unified SVG icon set, replacing the previous ad-hoc Unicode glyphs across all navigation entries and pages.
+- Added a working command palette (Ctrl/Cmd + K) for page navigation, a responsive mobile drawer navigation, and a header language switcher with connection status.
+- Improved dialog behavior with Escape handling, initial focus, focus trapping and focus restoration.
+
+### Added
+
+- Automated release workflow now derives asset names from a single `APP_VERSION` value.
+
+### Notes
+
+- All 28 pages, 29 routes, backend APIs and payload shapes are unchanged; only the presentation layer was rewritten.
+
 ## 1.0.0
 
 ### Added
