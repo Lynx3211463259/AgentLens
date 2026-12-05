@@ -61,7 +61,7 @@ jobs:
           cd release
           sha256sum "AgentLens-v${APP_VERSION}-windows-x64-portable.zip" "AgentLens-v${APP_VERSION}-windows-x64-setup.exe" > SHA256SUMS.txt
       - name: Upload release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             release/AgentLens-v${{ env.APP_VERSION }}-windows-x64-portable.zip
