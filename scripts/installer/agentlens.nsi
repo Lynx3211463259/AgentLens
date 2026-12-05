@@ -1,4 +1,4 @@
-﻿; AgentLens 1.1.0 Windows installer (NSIS 3, Unicode)
+﻿; AgentLens 1.2.0 Windows installer (NSIS 3, Unicode)
 ; Built by scripts/build_installer.sh. The application files are staged in
 ; release/installer/app by scripts/package.sh before this script is compiled.
 
@@ -18,15 +18,15 @@ SetCompressor /SOLID LZMA
 ; ---------------------------------------------------------------------------
 ; Product metadata — keep in sync with CMakeLists.txt PROJECT_VERSION
 ; ---------------------------------------------------------------------------
-Name "AgentLens 1.1.0"
-OutFile "AgentLens-Setup-1.1.0.exe"
+Name "AgentLens 1.2.0"
+OutFile "AgentLens-Setup-1.2.0.exe"
 InstallDir "$LOCALAPPDATA\Programs\AgentLens"
 InstallDirRegKey HKCU "Software\AgentLens" "InstallDir"
 RequestExecutionLevel user
-BrandingText "AgentLens 1.1.0"
+BrandingText "AgentLens 1.2.0"
 
 !define APP_NAME "AgentLens"
-!define APP_VERSION "1.1.0"
+!define APP_VERSION "1.2.0"
 !define REG_KEY "Software\AgentLens"
 !define RUN_KEY "Software\Microsoft\Windows\CurrentVersion\Run"
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\AgentLens"

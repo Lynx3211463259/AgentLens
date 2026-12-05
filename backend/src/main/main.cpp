@@ -15,7 +15,7 @@
 #endif
 
 #ifndef AGENTLENS_VERSION
-#define AGENTLENS_VERSION "1.1.0"
+#define AGENTLENS_VERSION "1.2.0"
 #endif
 
 using namespace agentlens;

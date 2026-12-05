@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, AuditEntry } from '../api';
-import { Badge, Empty, fmtTime, Modal } from '../ui';
+import { Badge, Empty, fmtTime, Modal, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang } from '../i18n';
 
@@ -110,12 +110,12 @@ export default function Audit() {
         <div className="form-row">
           <div>
             <label>{zh ? '结果' : 'Result'}</label>
-            <select value={filters.result} onChange={(e) => set({ result: e.target.value })}>
+            <Select value={filters.result} onChange={(e) => set({ result: e.target.value })}>
               <option value="">{zh ? '全部' : 'All'}</option>
               <option value="success">success</option>
               <option value="failure">failure</option>
               <option value="error">error</option>
-            </select>
+            </Select>
           </div>
           <div>
             <label>{zh ? '起始时间' : 'From'}</label>

@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, RequestSummary, RequestDetail } from '../api';
-import { StateBadge, FlagBadges, fmtTime, fmtMs, tryPretty, Empty } from '../ui';
+import { StateBadge, FlagBadges, fmtTime, fmtMs, tryPretty, Empty, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang, Term } from '../i18n';
 
@@ -138,17 +138,17 @@ export default function Requests() {
             }}
             style={{ maxWidth: 280 }}
           />
-          <select value={state} onChange={(e) => { setState(e.target.value); setOffset(0); }} style={{ maxWidth: 150 }}>
+          <Select value={state} onChange={(e) => { setState(e.target.value); setOffset(0); }} style={{ maxWidth: 150 }}>
             {STATES.map((s) => (
               <option key={s} value={s}>{s ? (zh ? STATE_LABEL_ZH[s] || s : s) : zh ? '全部状态' : 'All states'}</option>
             ))}
-          </select>
-          <select value={protocol} onChange={(e) => { setProtocol(e.target.value); setOffset(0); }} style={{ maxWidth: 150 }}>
+          </Select>
+          <Select value={protocol} onChange={(e) => { setProtocol(e.target.value); setOffset(0); }} style={{ maxWidth: 150 }}>
             <option value="">{zh ? '全部协议' : 'All protocols'}</option>
             {['openai_chat', 'openai_responses', 'anthropic', 'gemini', 'mcp'].map((p) => (
               <option key={p} value={p}>{p}</option>
             ))}
-          </select>
+          </Select>
           <input placeholder={zh ? '模型' : 'model'} value={model} onChange={(e) => { setModel(e.target.value); setOffset(0); }} style={{ maxWidth: 140 }} />
           <div className="spacer" />
           <span className="dim small">{zh ? `共 ${total} 条` : `${total} total`}</span>

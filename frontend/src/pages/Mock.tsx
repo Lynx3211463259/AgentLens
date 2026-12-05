@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, MockScenario } from '../api';
-import { Modal, Empty, Badge } from '../ui';
+import { Modal, Empty, Badge, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang, Term } from '../i18n';
 
@@ -159,10 +159,10 @@ export default function Mock() {
             </div>
             <div>
               <label>{zh ? '启用' : 'Enabled'}</label>
-              <select value={editing.enabled ? '1' : '0'} onChange={(e) => setEditing({ ...editing, enabled: e.target.value === '1' })}>
+              <Select value={editing.enabled ? '1' : '0'} onChange={(e) => setEditing({ ...editing, enabled: e.target.value === '1' })}>
                 <option value="1">{zh ? '是' : 'yes'}</option>
                 <option value="0">{zh ? '否' : 'no'}</option>
-              </select>
+              </Select>
             </div>
           </div>
           <div className="form-group">
@@ -184,10 +184,10 @@ export default function Mock() {
                 </div>
                 <div>
                   <label>{zh ? '类型' : 'Kind'}</label>
-                  <select value={st.kind} onChange={(e) => { const s = [...editing.steps]; s[i] = { ...st, kind: e.target.value }; setEditing({ ...editing, steps: s }); }}>
+                  <Select value={st.kind} onChange={(e) => { const s = [...editing.steps]; s[i] = { ...st, kind: e.target.value }; setEditing({ ...editing, steps: s }); }}>
                     <option value="text">text</option>
                     <option value="json">json</option>
-                  </select>
+                  </Select>
                 </div>
                 <div>
                   <label>{zh ? '延迟（毫秒）' : 'Delay ms'}</label>

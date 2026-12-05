@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.0
+
+### Changed
+
+- Replaced all native `<select>` dropdowns across 16 web pages with a unified custom `Select` control matching the `ui-moments` neutral design language.
+- The new control renders its popup in a portal, positions it within the viewport, supports keyboard navigation and exposes combobox/listbox ARIA roles; existing values, options and `onChange` contracts are preserved.
+
 ## 1.1.0
 
 ### Changed

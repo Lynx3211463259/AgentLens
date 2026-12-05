@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, LocalKey, Project, ModelRecord } from '../api';
-import { Modal, Empty, Badge, fmtTime } from '../ui';
+import { Modal, Empty, Badge, fmtTime, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang, Term } from '../i18n';
 
@@ -112,17 +112,17 @@ export default function Keys() {
           </div>
           <div className="form-group">
             <label>{zh ? '项目（可选）' : 'Project (optional)'}</label>
-            <select value={editing.projectId} onChange={(e) => setEditing({ ...editing, projectId: e.target.value })}>
+            <Select value={editing.projectId} onChange={(e) => setEditing({ ...editing, projectId: e.target.value })}>
               <option value="">{zh ? '— 无 —' : '— none —'}</option>
               {projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
+            </Select>
           </div>
           <div className="form-group">
             <label>{zh ? '强制模型（可选，会覆盖请求中的模型）' : 'Force model (optional — overrides the model in requests)'}</label>
-            <select value={editing.modelBinding} onChange={(e) => setEditing({ ...editing, modelBinding: e.target.value })}>
+            <Select value={editing.modelBinding} onChange={(e) => setEditing({ ...editing, modelBinding: e.target.value })}>
               <option value="">{zh ? '— 不覆盖 —' : '— no override —'}</option>
               {models.map((m) => <option key={m.id} value={m.modelId}>{m.modelId}</option>)}
-            </select>
+            </Select>
           </div>
         </Modal>
       )}

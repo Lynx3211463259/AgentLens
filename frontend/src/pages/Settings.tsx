@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, Settings as SettingsT } from '../api';
-import { Badge } from '../ui';
+import { Badge, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang, Term } from '../i18n';
 
@@ -190,11 +190,11 @@ export default function Settings() {
           <div className="form-row">
             <div>
               <label>{zh ? '捕获模式' : 'Capture mode'}</label>
-              <select value={settings.capture.mode} onChange={(e) => patch(['capture', 'mode'], e.target.value)}>
+              <Select value={settings.capture.mode} onChange={(e) => patch(['capture', 'mode'], e.target.value)}>
                 <option value="all">{zh ? '全部' : 'all'}</option>
                 <option value="metadata">{zh ? '仅元数据' : 'metadata only'}</option>
                 <option value="off">{zh ? '关闭' : 'off'}</option>
-              </select>
+              </Select>
             </div>
             <div>
               <label>{zh ? '请求体最大字节数' : 'Max body bytes'}</label>
@@ -264,11 +264,11 @@ export default function Settings() {
           </div>
           <div>
             <label>{zh ? '默认格式' : 'Default format'}</label>
-            <select value={settings.export?.defaultFormat ?? 'jsonl'}
+            <Select value={settings.export?.defaultFormat ?? 'jsonl'}
                     onChange={(e) => patch(['export', 'defaultFormat'], e.target.value)}>
               <option value="jsonl"><Term term="jsonl">JSONL</Term></option>
               <option value="har"><Term term="har">HAR 1.2</Term></option>
-            </select>
+            </Select>
           </div>
         </div>
         <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -559,9 +559,9 @@ export default function Settings() {
           <div className="form-row">
             <div>
               <label>{zh ? '默认模式' : 'Default mode'}</label>
-              <select value={settings.interception.mode} onChange={(e) => patch(['interception', 'mode'], e.target.value)}>
+              <Select value={settings.interception.mode} onChange={(e) => patch(['interception', 'mode'], e.target.value)}>
                 {MODES.map((m) => <option key={m} value={m}>{zh ? MODE_ZH[m] || m : m}</option>)}
-              </select>
+              </Select>
             </div>
             <div>
               <label>{zh ? '超时（秒）' : 'Timeout (seconds)'}</label>
@@ -570,10 +570,10 @@ export default function Settings() {
           </div>
           <div className="form-group" style={{ marginTop: 8 }}>
             <label>{zh ? '超时后处理' : 'On timeout'}</label>
-            <select value={settings.interception.timeoutPolicy} onChange={(e) => patch(['interception', 'timeoutPolicy'], e.target.value)}>
+            <Select value={settings.interception.timeoutPolicy} onChange={(e) => patch(['interception', 'timeoutPolicy'], e.target.value)}>
               <option value="release">{zh ? '放行' : 'release'}</option>
               <option value="block">{zh ? '阻断' : 'block'}</option>
-            </select>
+            </Select>
           </div>
         </div>
 
@@ -582,13 +582,13 @@ export default function Settings() {
           <div className="form-row">
             <div>
               <label>{zh ? '级别' : 'Level'}</label>
-              <select value={settings.logging.level} onChange={(e) => patch(['logging', 'level'], e.target.value)}>
+              <Select value={settings.logging.level} onChange={(e) => patch(['logging', 'level'], e.target.value)}>
                 <option value="trace">trace</option>
                 <option value="debug">debug</option>
                 <option value="info">info</option>
                 <option value="warn">warn</option>
                 <option value="error">error</option>
-              </select>
+              </Select>
             </div>
             <div>
               <label>{zh ? '单文件最大字节数' : 'Max file bytes'}</label>

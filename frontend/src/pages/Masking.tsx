@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { useToast } from '../toast';
 import { useLang, Term } from '../i18n';
+import { Select } from '../ui';
 
 interface Rule {
   id: string;
@@ -98,9 +99,9 @@ export default function Masking() {
           <div className="form-row">
             <div>
               <label><Term term="masking">{zh ? '类型' : 'Masking kind'}</Term></label>
-              <select value={editing.kind} onChange={(e) => setEditing({ ...editing, kind: e.target.value })}>
+              <Select value={editing.kind} onChange={(e) => setEditing({ ...editing, kind: e.target.value })}>
                 {KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
-              </select>
+              </Select>
               <div className="faint small" style={{ marginTop: 4 }}>
                 {KINDS.map((k, i) => (
                   <span key={k}>

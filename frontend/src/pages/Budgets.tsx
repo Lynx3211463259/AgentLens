@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, BudgetRule } from '../api';
-import { Badge, Empty, fmtTime } from '../ui';
+import { Badge, Empty, fmtTime, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang } from '../i18n';
 
@@ -114,24 +114,24 @@ export default function Budgets() {
           <div><label>{zh ? '项目 ID' : 'Project ID'}</label><input value={form.projectId} onChange={(e) => set({ projectId: e.target.value })} /></div>
           <div>
             <label>{zh ? '范围' : 'Scope'}</label>
-            <select value={form.scope} onChange={(e) => set({ scope: e.target.value })}>
+            <Select value={form.scope} onChange={(e) => set({ scope: e.target.value })}>
               <option value="global">{zh ? '全局' : 'Global'}</option>
               <option value="model">{zh ? '模型' : 'Model'}</option>
               <option value="provider">{zh ? '服务商' : 'Provider'}</option>
               <option value="project">{zh ? '项目' : 'Project'}</option>
-            </select>
+            </Select>
           </div>
           <div><label>{zh ? '范围 ID' : 'Scope ID'}</label><input value={form.scopeId} onChange={(e) => set({ scopeId: e.target.value })} /></div>
         </div>
         <div className="form-row">
           <div>
             <label>{zh ? '指标' : 'Metric'}</label>
-            <select value={form.metric} onChange={(e) => set({ metric: e.target.value })}>
+            <Select value={form.metric} onChange={(e) => set({ metric: e.target.value })}>
               <option value="cost">{zh ? '成本' : 'Cost'}</option>
               <option value="tokens">{zh ? '词元数' : 'Tokens'}</option>
               <option value="requests">{zh ? '请求数' : 'Requests'}</option>
               <option value="latency">{zh ? '平均延迟 (ms)' : 'Avg latency (ms)'}</option>
-            </select>
+            </Select>
           </div>
           <div><label>{zh ? '阈值' : 'Threshold'}</label><input value={form.threshold} onChange={(e) => set({ threshold: e.target.value })} /></div>
           <div><label>{zh ? '周期' : 'Period'}</label><input value={form.period} onChange={(e) => set({ period: e.target.value })} placeholder="1h / 30m / 1d" /></div>

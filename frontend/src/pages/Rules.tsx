@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, Rule } from '../api';
-import { Modal, Empty, Badge } from '../ui';
+import { Modal, Empty, Badge, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang, Term, GLOSSARY } from '../i18n';
 
@@ -253,21 +253,21 @@ export default function Rules() {
           </div>
           <div className="form-group">
             <label><Term term="condition">{zh ? '匹配方式' : 'Match mode'}</Term></label>
-            <select value={editing.matchMode} onChange={(e) => setEditing({ ...editing, matchMode: e.target.value })}>
+            <Select value={editing.matchMode} onChange={(e) => setEditing({ ...editing, matchMode: e.target.value })}>
               <option value="all">{zh ? '满足全部条件' : 'all conditions'}</option>
               <option value="any">{zh ? '满足任一条件' : 'any condition'}</option>
-            </select>
+            </Select>
           </div>
 
           <label><Term term="condition">{zh ? '条件' : 'Conditions'}</Term></label>
           {editing.conditions.map((c: any, i: number) => (
             <div className="form-row" key={i} style={{ marginBottom: 8 }}>
-              <select value={c.type} onChange={(e) => updCond(i, { type: e.target.value })}>
+              <Select value={c.type} onChange={(e) => updCond(i, { type: e.target.value })}>
                 {COND_TYPES.map((t) => <option key={t} value={t}>{zh ? COND_ZH[t] || t : t}</option>)}
-              </select>
-              <select value={c.op} onChange={(e) => updCond(i, { op: e.target.value })}>
+              </Select>
+              <Select value={c.op} onChange={(e) => updCond(i, { op: e.target.value })}>
                 {OPS.map((o) => <option key={o} value={o}>{zh ? OP_ZH[o] || o : o}</option>)}
-              </select>
+              </Select>
               <input placeholder={zh ? '值' : 'value'} value={c.value} onChange={(e) => updCond(i, { value: e.target.value })} />
               <button className="btn sm danger" style={{ flex: '0 0 auto' }} onClick={() => setEditing({ ...editing, conditions: editing.conditions.filter((_: any, j: number) => j !== i) })}>✕</button>
             </div>
@@ -277,9 +277,9 @@ export default function Rules() {
           <label style={{ marginTop: 14 }}><Term term="action">{zh ? '动作' : 'Actions'}</Term></label>
           {editing.actions.map((a: any, i: number) => (
             <div className="form-row" key={i} style={{ marginBottom: 8 }}>
-              <select value={a.type} onChange={(e) => updAct(i, e.target.value)}>
+              <Select value={a.type} onChange={(e) => updAct(i, e.target.value)}>
                 {ACTIONS.map((t) => <option key={t} value={t}>{zh ? ACT_ZH[t] || t : t}</option>)}
-              </select>
+              </Select>
               {a.type === 'modify_model' && (
                 <input placeholder={zh ? '新模型' : 'new model'} value={a.params?.model || ''} onChange={(e) => {
                   const acts = [...editing.actions]; acts[i] = { ...a, params: { ...a.params, model: e.target.value } }; setEditing({ ...editing, actions: acts });

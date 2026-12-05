@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, ModelRecord, Provider, ModelSettings } from '../api';
-import { Modal, Empty, Badge } from '../ui';
+import { Modal, Empty, Badge, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang, Term } from '../i18n';
 
@@ -308,17 +308,17 @@ export default function Models() {
           <div className="form-row">
             <div>
               <label><Term term="provider">{zh ? '服务商' : 'Provider'}</Term></label>
-              <select value={editing.providerId} onChange={(e) => setEditing({ ...editing, providerId: e.target.value })}>
+              <Select value={editing.providerId} onChange={(e) => setEditing({ ...editing, providerId: e.target.value })}>
                 {providers.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-              </select>
+              </Select>
             </div>
             <div>
               <label>{zh ? '类型' : 'Type'}</label>
-              <select value={editing.type || 'chat'} onChange={(e) => setEditing({ ...editing, type: e.target.value })}>
+              <Select value={editing.type || 'chat'} onChange={(e) => setEditing({ ...editing, type: e.target.value })}>
                 <option value="chat">{zh ? '对话' : 'chat'}</option>
                 <option value="embedding">{zh ? '向量' : 'embedding'}</option>
                 <option value="image">{zh ? '图像' : 'image'}</option>
-              </select>
+              </Select>
             </div>
           </div>
 
@@ -375,15 +375,15 @@ export default function Models() {
           <div className="form-row">
             <div>
               <label>{zh ? 'API 格式' : 'API format'}</label>
-              <select value={settings.apiFormat || 'anthropic'} onChange={(e) => setSettings({ ...settings, apiFormat: e.target.value })}>
+              <Select value={settings.apiFormat || 'anthropic'} onChange={(e) => setSettings({ ...settings, apiFormat: e.target.value })}>
                 {API_FORMATS.map((f) => <option key={f.value} value={f.value}>{zh ? f.zh : f.en}</option>)}
-              </select>
+              </Select>
             </div>
             <div>
               <label><Term term="authVariable">{zh ? '认证变量' : 'Auth variable'}</Term></label>
-              <select value={settings.authMode || 'bearer'} onChange={(e) => setSettings({ ...settings, authMode: e.target.value })}>
+              <Select value={settings.authMode || 'bearer'} onChange={(e) => setSettings({ ...settings, authMode: e.target.value })}>
                 {AUTH_MODES.map((f) => <option key={f.value} value={f.value} title={zh ? f.zhExplain : f.enExplain}>{zh ? f.zh : f.en}</option>)}
-              </select>
+              </Select>
               <div className="faint small" style={{ marginTop: 6 }}>
                 {(() => {
                   const m = AUTH_MODES.find((f) => f.value === (settings.authMode || 'bearer'));

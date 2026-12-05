@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, ExportJob } from '../api';
-import { Badge, Empty, fmtTime } from '../ui';
+import { Badge, Empty, fmtTime, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang, Term } from '../i18n';
 
@@ -116,10 +116,10 @@ export default function Exports() {
         <div className="form-row">
           <div>
             <label>{zh ? '格式' : 'Format'}</label>
-            <select value={form.format} onChange={(e) => set({ format: e.target.value as any })}>
+            <Select value={form.format} onChange={(e) => set({ format: e.target.value as any })}>
               <option value="jsonl"><Term term="jsonl">JSONL</Term></option>
               <option value="har"><Term term="har">HAR 1.2</Term></option>
-            </select>
+            </Select>
           </div>
           <div>
             <label>{zh ? '查询（ID/内容/路径/模型）' : 'Query (id/body/path/model)'}</label>

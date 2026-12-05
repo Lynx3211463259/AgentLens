@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
-import { Empty, fmtTime } from '../ui';
+import { Empty, fmtTime, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang } from '../i18n';
 
@@ -185,10 +185,10 @@ export default function Schedules() {
             <div className="form-row">
               <div>
                 <label>{zh ? '类型' : 'Kind'}</label>
-                <select value={editing.kind} onChange={(e) => patch(['kind'], e.target.value)}>
+                <Select value={editing.kind} onChange={(e) => patch(['kind'], e.target.value)}>
                   <option value="replay">{zh ? '批量回放' : 'Batch replay'}</option>
                   <option value="stress">{zh ? '压力测试' : 'Stress test'}</option>
-                </select>
+                </Select>
               </div>
               <div>
                 <label>Cron（{zh ? '分 时 日 月 周，UTC' : 'min hour dom mon dow, UTC'}）</label>

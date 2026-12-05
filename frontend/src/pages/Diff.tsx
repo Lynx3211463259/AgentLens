@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../api';
-import { Empty, fmtTime, tryPretty } from '../ui';
+import { Empty, fmtTime, tryPretty, Select } from '../ui';
 import { useLang } from '../i18n';
 import { useToast } from '../toast';
 
@@ -91,10 +91,10 @@ export default function Diff() {
                   <div className="form-row" style={{ marginTop: 10 }}>
                     <div>
                       <label>{zh ? '类型' : 'Kind'}</label>
-                      <select value={side === 'left' ? leftKind : rightKind}
+                      <Select value={side === 'left' ? leftKind : rightKind}
                               onChange={(e) => side === 'left' ? setLeftKind(e.target.value as any) : setRightKind(e.target.value as any)}>
                         {KINDS.map((k) => <option key={k} value={k}>{zh ? (k === 'request' ? '请求' : '响应') : k}</option>)}
-                      </select>
+                      </Select>
                     </div>
                     <div>
                       <label>{zh ? '版本号 (可选)' : 'Version (optional)'}</label>

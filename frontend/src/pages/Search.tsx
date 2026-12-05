@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, RequestSummary } from '../api';
-import { Empty, fmtTime, StateBadge } from '../ui';
+import { Empty, fmtTime, StateBadge, Select } from '../ui';
 import { useLang, Term } from '../i18n';
 import { useToast } from '../toast';
 
@@ -41,10 +41,10 @@ export default function Search() {
         <div className="toolbar" style={{ marginBottom: 0 }}>
           <input value={q} onChange={(e) => { setQ(e.target.value); setOffset(0); }}
                  placeholder={zh ? '搜索请求内容、路径、模型…' : 'Search body, path, model…'} />
-          <select value={mode} onChange={(e) => { setMode(e.target.value); setOffset(0); }} style={{ maxWidth: 140 }}>
+          <Select value={mode} onChange={(e) => { setMode(e.target.value); setOffset(0); }} style={{ maxWidth: 140 }}>
             <option value="text">{zh ? <Term term="fts5">全文 (FTS5)</Term> : <Term term="fts5">Full text (FTS5)</Term>}</option>
             <option value="regex">{zh ? '子串' : 'Substring'}</option>
-          </select>
+          </Select>
           <button className="btn primary" onClick={run} disabled={busy}>
             {busy ? <span className="spin" /> : zh ? '搜索' : 'Search'}
           </button>

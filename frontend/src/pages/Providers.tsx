@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, Provider, ProviderSettings } from '../api';
-import { Modal, Empty, Badge } from '../ui';
+import { Modal, Empty, Badge, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang, Term } from '../i18n';
 
@@ -193,9 +193,9 @@ export default function Providers() {
           <div className="form-row">
             <div>
               <label><Term term="protocol">{zh ? '协议' : 'Protocol'}</Term></label>
-              <select value={editing.protocol} onChange={(e) => setEditing({ ...editing, protocol: e.target.value })}>
+              <Select value={editing.protocol} onChange={(e) => setEditing({ ...editing, protocol: e.target.value })}>
                 {PROTOCOLS.map((p) => <option key={p} value={p}>{p}</option>)}
-              </select>
+              </Select>
             </div>
             <div>
               <label>{zh ? '超时（毫秒）' : 'Timeout (ms)'}</label>
@@ -237,9 +237,9 @@ export default function Providers() {
 
           <div className="form-group">
             <label>{zh ? '网络代理' : 'Network proxy'}</label>
-            <select value={editing.networkMode || 'global'} onChange={(e) => setEditing({ ...editing, networkMode: e.target.value })}>
+            <Select value={editing.networkMode || 'global'} onChange={(e) => setEditing({ ...editing, networkMode: e.target.value })}>
               {NETWORK_MODES.map((m) => <option key={m.value} value={m.value}>{zh ? m.zh : m.en}</option>)}
-            </select>
+            </Select>
             <div className="faint small">{zh ? '仅作用于该提供商的上游请求，不影响其余提供商与全局网络代理。' : 'Applies only to this provider’s upstream requests.'}</div>
           </div>
           {editing.networkMode === 'manual' && (
@@ -262,9 +262,9 @@ export default function Providers() {
                 <div className="form-row">
                   <div>
                     <label>{zh ? '图片 API 协议' : 'Image API protocol'}</label>
-                    <select value={img.protocol || 'openai_images'} onChange={(e) => setImg({ protocol: e.target.value })}>
+                    <Select value={img.protocol || 'openai_images'} onChange={(e) => setImg({ protocol: e.target.value })}>
                       <option value="openai_images">{zh ? 'OpenAI 兼容 Images' : 'OpenAI-compatible Images'}</option>
-                    </select>
+                    </Select>
                   </div>
                   <div>
                     <label>{zh ? '生图模型' : 'Image model'} <span className="faint">*</span></label>

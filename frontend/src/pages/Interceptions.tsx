@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { api, Interception } from '../api';
-import { fmtRelative, Empty } from '../ui';
+import { fmtRelative, Empty, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang, Term } from '../i18n';
 
@@ -132,11 +132,11 @@ export default function Interceptions() {
     <div>
       <div className="toolbar">
         <label style={{ margin: 0 }}><Term term="interception">{zh ? '拦截模式' : 'Interception Mode'}</Term></label>
-        <select value={mode} onChange={(e) => setMode2(e.target.value)} style={{ maxWidth: 200 }}>
+        <Select value={mode} onChange={(e) => setMode2(e.target.value)} style={{ maxWidth: 200 }}>
           {MODES.map((m) => (
             <option key={m} value={m}>{zh ? MODE_ZH[m] : m}</option>
           ))}
-        </select>
+        </Select>
         <span className="dim small">
           {mode === 'auto' && (zh ? '全部直接转发，不拦截。' : 'Forward everything without review.')}
           {mode === 'review_all' && (zh ? '每个请求都暂停，等待人工决策后才放行。' : 'Block every request until a human decides.')}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
-import { Modal, Empty, Badge, fmtTime, tryPretty } from '../ui';
+import { Modal, Empty, Badge, fmtTime, tryPretty, Select } from '../ui';
 import { useToast } from '../toast';
 import { useLang } from '../i18n';
 
@@ -118,11 +118,11 @@ export default function Sessions() {
                onChange={(e) => setFilters({ ...filters, projectId: e.target.value })} />
         <input placeholder={zh ? 'Agent' : 'Agent'} value={filters.agentSource}
                onChange={(e) => setFilters({ ...filters, agentSource: e.target.value })} />
-        <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
+        <Select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
           <option value="">{zh ? '全部状态' : 'All statuses'}</option>
           <option value="active">{zh ? '进行中' : 'Active'}</option>
           <option value="closed">{zh ? '已关闭' : 'Closed'}</option>
-        </select>
+        </Select>
         <button className="btn primary" onClick={load}>{zh ? '筛选' : 'Filter'}</button>
         <div className="spacer" />
         <button className="btn" onClick={regroup}>{zh ? '按规则重新归组' : 'Regroup by rules'}</button>
@@ -217,9 +217,9 @@ export default function Sessions() {
                actions={<button className="btn primary" onClick={saveRule}>{zh ? '保存' : 'Save'}</button>}>
           <div className="form-group">
             <label>{zh ? '类型' : 'Kind'}</label>
-            <select value={editingRule.kind} onChange={(e) => setEditingRule({ ...editingRule, kind: e.target.value })}>
+            <Select value={editingRule.kind} onChange={(e) => setEditingRule({ ...editingRule, kind: e.target.value })}>
               {KINDS.map((k) => <option key={k} value={k}>{zh ? KIND_ZH[k] : k}</option>)}
-            </select>
+            </Select>
           </div>
           {(editingRule.kind === 'sessionId' || editingRule.kind === 'agent' || editingRule.kind === 'field') && (
             <div className="form-row">
@@ -231,10 +231,10 @@ export default function Sessions() {
               {editingRule.kind === 'field' && (
                 <div>
                   <label>{zh ? '字段' : 'Field'}</label>
-                  <select value={editingRule.config?.field || 'path'}
+                  <Select value={editingRule.config?.field || 'path'}
                           onChange={(e) => setEditingRule({ ...editingRule, config: { ...editingRule.config, field: e.target.value } })}>
                     {['path', 'model', 'providerId', 'taskId', 'agentSource', 'traceId'].map((f) => <option key={f} value={f}>{f}</option>)}
-                  </select>
+                  </Select>
                 </div>
               )}
             </div>

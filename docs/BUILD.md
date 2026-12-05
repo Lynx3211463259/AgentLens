@@ -89,4 +89,4 @@ CLI 参数：
 见 [scripts/](../../scripts/) 与 `release/`，或参考 [DEVELOPMENT_STATUS.md](../DEVELOPMENT_STATUS.md) 的打包步骤：
 
 - 便携版：exe + web/ 资源 + `portable.txt`，用 7-Zip 打成 `release/AgentLens-portable.zip`。
-- 安装版：NSIS 图形安装向导 `release/installer/AgentLens-Setup-1.1.0.exe`。
+- 安装版：NSIS 图形安装向导 `release/installer/AgentLens-Setup-1.2.0.exe`。
